@@ -103,6 +103,8 @@
       align-items: center;
       padding: 2rem 0;
       border-bottom: 3px dashed #0f0;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
     .fighter {
       text-align: center;
@@ -110,6 +112,8 @@
       border: 3px ridge;
       background: #111;
       width: 200px;
+      min-width: 140px;
+      flex-shrink: 1;
     }
     .fighter.shark { border-color: #00f; }
     .fighter.lobster { border-color: #f00; }
@@ -249,6 +253,30 @@
       font-size: 0.9rem;
     }
     .webring a { color: #ff0; text-decoration: none; }
+
+    /* Mobile responsive */
+    @media (max-width: 700px) {
+      .header h1 { font-size: 1.2rem; }
+      .fighters { flex-direction: column; align-items: center; }
+      .fighter { width: 90%; max-width: 280px; }
+      .fighter pre { font-size: 0.5rem; }
+      .vs { margin: 0.5rem 0; font-size: 1rem; }
+      .section h2 { font-size: 0.7rem; }
+      table { font-size: 0.9rem; }
+      th { font-size: 0.45rem; }
+      .terminal { font-size: 0.85rem; overflow-x: auto; }
+      .agents-grid { grid-template-columns: repeat(3, 1fr); }
+      .stats-row { flex-wrap: wrap; }
+      .eco-row { grid-template-columns: 1fr; }
+      .container { padding: 0.5rem; }
+    }
+    @media (max-width: 400px) {
+      .header h1 { font-size: 0.9rem; }
+      .agents-grid { grid-template-columns: repeat(2, 1fr); }
+      .terminal { font-size: 0.75rem; }
+      table { font-size: 0.8rem; }
+      th { font-size: 0.4rem; }
+    }
 
     .blink { animation: blink 1s infinite; }
     .rainbow {
